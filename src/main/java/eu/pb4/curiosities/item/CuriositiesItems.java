@@ -24,6 +24,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.Util;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
@@ -44,7 +45,7 @@ public interface CuriositiesItems {
     Item MINING_HELMET = register("mining_helmet", new Item.Properties().humanoidArmor(CuriositiesArmorMaterials.MINING, ArmorType.HELMET), SimplePolymerItem::new);
     Item JUKEBOX_MINECART = register("jukebox_minecart", new Item.Properties().stacksTo(1), x -> new PolymerMinecartItem(CuriositiesEntities.JUKEBOX_MINECART, x));
     Item SLIME_BUCKET = register("slime_bucket", new Item.Properties().stacksTo(1).component(DataComponents.BUCKET_ENTITY_DATA, CustomData.EMPTY),
-            (properties) -> new SlimeBucketItem(EntityType.SLIME, properties));
+            (properties) -> new SlimeBucketItem(EntityTypes.SLIME, properties));
 
     Item INVISIBLE_PRESSURE_PLATE = register(CuriositiesBlocks.INVISIBLE_PRESSURE_PLATE, (block, properties) -> new FactoryBlockItem(block, properties.component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)));
     Item CROSS_RAIL = register(CuriositiesBlocks.CROSS_RAIL);

@@ -19,6 +19,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.vehicle.minecart.AbstractMinecart;
@@ -135,7 +136,7 @@ public class JukeboxMinecart extends AbstractMinecart implements PolymerEntity, 
 
     @Override
     public EntityType<?> getPolymerEntityType(PacketContext context) {
-        return EntityType.FURNACE_MINECART;
+        return EntityTypes.FURNACE_MINECART;
     }
 
     @Override

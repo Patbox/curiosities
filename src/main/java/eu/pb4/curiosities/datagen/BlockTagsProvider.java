@@ -1,11 +1,14 @@
 package eu.pb4.curiosities.datagen;
 
 import eu.pb4.curiosities.block.CuriositiesBlockTags;
-import eu.pb4.curiosities.block.CuriositiesBlocks;
+import eu.pb4.curiosities.block.CuriositiesBlockIds;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalBlockTags;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.references.BlockIds;
+import net.minecraft.references.BlockItemIds;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -23,27 +26,27 @@ class BlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
     @Override
     protected void addTags(HolderLookup.Provider provider) {
         //noinspection unchecked
-        this.valueLookupBuilder(CuriositiesBlockTags.ELEVATORS)
-                .add(CuriositiesBlocks.ELEVATOR)
-                .addAll((Collection<Block>) (Object) CuriositiesBlocks.COLORED_ELEVATOR.values());
+        this.tag(CuriositiesBlockTags.ELEVATORS)
+                .add(CuriositiesBlockIds.ELEVATOR)
+                .addAll((Collection<ResourceKey<Block>>) (Object) CuriositiesBlockIds.COLORED_ELEVATOR.values());
 
-        this.valueLookupBuilder(BlockTags.MINEABLE_WITH_PICKAXE)
+        this.tag(BlockTags.MINEABLE_WITH_PICKAXE)
                 .addOptionalTag(CuriositiesBlockTags.ELEVATORS)
-                .add(CuriositiesBlocks.INVISIBLE_PRESSURE_PLATE)
-                .add(CuriositiesBlocks.CROSS_RAIL)
+                .add(CuriositiesBlockIds.INVISIBLE_PRESSURE_PLATE)
+                .add(CuriositiesBlockIds.CROSS_RAIL)
         ;
 
-        this.valueLookupBuilder(CuriositiesBlockTags.UNPHASEABLE)
+        this.tag(CuriositiesBlockTags.UNPHASEABLE)
                 .addOptionalTag(CuriositiesBlockTags.ELEVATORS)
                 .addOptionalTag(ConventionalBlockTags.OBSIDIANS)
                 .addOptionalTag(ConventionalBlockTags.RELOCATION_NOT_SUPPORTED)
-                .add(Blocks.BEDROCK)
-                .add(Blocks.BARRIER)
-                .add(Blocks.END_PORTAL)
-                .add(Blocks.NETHER_PORTAL)
-                .add(Blocks.END_PORTAL_FRAME);
+                .add(BlockItemIds.BEDROCK.block())
+                .add(BlockItemIds.BARRIER.block())
+                .add(BlockIds.END_PORTAL)
+                .add(BlockIds.NETHER_PORTAL)
+                .add(BlockItemIds.END_PORTAL_FRAME.block());
 
-        this.valueLookupBuilder(BlockTags.RAILS)
-                .add(CuriositiesBlocks.CROSS_RAIL);
+        this.tag(BlockTags.RAILS)
+                .add(CuriositiesBlockIds.CROSS_RAIL);
     }
 }

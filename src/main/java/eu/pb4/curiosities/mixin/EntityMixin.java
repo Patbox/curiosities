@@ -53,10 +53,13 @@ public abstract class EntityMixin {
     @Shadow
     public double fallDistance;
 
-    @WrapWithCondition(method = "move", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/Block;updateEntityMovementAfterFallOn(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/world/entity/Entity;)V"))
-    private boolean handleSlimeBoots(Block instance, BlockGetter level, Entity entity, @Local BlockState block, @Local(ordinal = 1) Vec3 activeMovement, @Local BlockPos pos) {
+    @Shadow
+    private Level level;
+
+    @WrapWithCondition(method = "move", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;restituteMovementAfterCollisions(Lnet/minecraft/world/level/block/state/BlockState;ZZLnet/minecraft/world/phys/Vec3;)V"))
+    private boolean handleSlimeBoots(Entity instance, BlockState effectState, boolean xCollision, boolean zCollision, Vec3 movement, @Local BlockState block, @Local(ordinal = 1) Vec3 activeMovement, @Local BlockPos pos) {
         //noinspection ConstantValue
-        if (!(((Object) this) instanceof LivingEntity livingEntity) || block.is(Blocks.SLIME_BLOCK) || livingEntity.isShiftKeyDown() || !(level instanceof ServerLevel serverLevel)) {
+        if (!(((Object) this) instanceof LivingEntity livingEntity) || block.is(Blocks.SLIME_BLOCK) || livingEntity.isShiftKeyDown() || !(this.level instanceof ServerLevel serverLevel)) {
             this.bypassFallDistanceCheck = false;
             return true;
         }
