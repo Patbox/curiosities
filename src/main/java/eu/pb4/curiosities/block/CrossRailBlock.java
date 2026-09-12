@@ -57,11 +57,6 @@ public class CrossRailBlock extends BaseRailBlock implements FactoryBlock, Polym
     }
 
     @Override
-    protected MapCodec<? extends BaseRailBlock> codec() {
-        return null;
-    }
-
-    @Override
     public Property<RailShape> getShapeProperty() {
         return RAIL_SHAPE;
     }

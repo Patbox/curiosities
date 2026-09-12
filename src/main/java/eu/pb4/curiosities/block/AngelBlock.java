@@ -14,6 +14,7 @@ import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -44,10 +45,10 @@ public class AngelBlock extends Block implements FactoryBlock, CustomBreakingPar
     }
 
     @Override
-    public void playerDestroy(Level level, Player player, BlockPos pos, BlockState state, @Nullable BlockEntity blockEntity, ItemStack stack) {
+    public void playerDestroy(ServerLevel level, ServerPlayer player, BlockPos pos, BlockState state, @org.jspecify.annotations.Nullable BlockEntity blockEntity, ItemStack destroyedWith) {
         player.awardStat(Stats.BLOCK_MINED.get(this));
         player.causeFoodExhaustion(0.005F);
-        getDrops(state, (ServerLevel) level, pos, blockEntity, player, stack).forEach((stackx) -> {
+        getDrops(state, (ServerLevel) level, pos, blockEntity, player, destroyedWith).forEach((stackx) -> {
             stackx = stackx.copy();
             if (!player.addItem(stackx) && !stackx.isEmpty()) {
                 popResource(level, pos, stackx);

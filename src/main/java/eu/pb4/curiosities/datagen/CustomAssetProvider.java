@@ -92,13 +92,13 @@ record CustomAssetProvider(FabricPackOutput output) implements DataProvider {
     }
 
     private void writeBlocksAndItems(BiConsumer<String, byte[]> writer, AtlasAsset.Builder blockAtlas) {
-        var perm = PalettedPermutationsAtlasSource.builder(id("palette/shulker/base"));
+        var perm = PalettedPermutationsAtlasSource.builder(id("shulker_base"));
         perm.texture(id("block/elevator_top"));
         perm.texture(id("block/elevator_top_forward"));
         perm.texture(id("block/elevator_top_corner"));
         perm.texture(id("block/elevator_side"));
         for (var color : DyeColor.values()) {
-            perm.permutation(color.getSerializedName(), id("palette/shulker/" + color.getSerializedName()));
+            perm.permutation(color.getSerializedName(), id("shulker/" + color.getSerializedName()));
         }
         blockAtlas.palettedPermutations(perm);
 
@@ -149,7 +149,7 @@ record CustomAssetProvider(FabricPackOutput output) implements DataProvider {
             palette.setRGB(i, 0, baseShulker    .getRGB(pos[0], pos[1]));
         }
         ImageIO.write(palette, "png", b);
-        assetWriter.accept("assets/curiosities/textures/palette/shulker/base.png", b.toByteArray());
+        assetWriter.accept("assets/curiosities/textures/palettes/shulker_base.png", b.toByteArray());
         b.reset();
 
         for (var color : DyeColor.values()) {
@@ -159,7 +159,7 @@ record CustomAssetProvider(FabricPackOutput output) implements DataProvider {
                 palette.setRGB(i, 0, input.getRGB(pos[0], pos[1]));
             }
             ImageIO.write(palette, "png", b);
-            assetWriter.accept("assets/curiosities/textures/palette/shulker/" + color.getSerializedName() + ".png", b.toByteArray());
+            assetWriter.accept("assets/curiosities/textures/palettes/shulker/" + color.getSerializedName() + ".png", b.toByteArray());
             b.reset();
         }
 

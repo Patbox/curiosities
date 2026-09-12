@@ -18,7 +18,7 @@ import java.util.function.Function;
 import static eu.pb4.curiosities.ModInit.id;
 
 public interface CuriositiesBlocks {
-    PhasingBlock PHASING_BLOCK = register("phasing_block", BlockBehaviour.Properties.of().strength(5).sound(SoundType.AMETHYST).noOcclusion().pushReaction(PushReaction.BLOCK), PhasingBlock::new);
+    PhasingBlock PHASING_BLOCK = register("phasing_block", BlockBehaviour.Properties.of().strength(5).sound(SoundType.AMETHYST).noOcclusion().pushReaction(PushReaction.IMMOVEABLE), PhasingBlock::new);
 
     AngelBlock ANGEL_BLOCK = register("angel_block", BlockBehaviour.Properties.of().strength(0.5f).sound(SoundType.WOOL).noOcclusion(), AngelBlock::new);
 

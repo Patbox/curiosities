@@ -1,6 +1,5 @@
 package eu.pb4.curiosities.block;
 
-import com.mojang.serialization.MapCodec;
 import eu.pb4.curiosities.item.CuriositiesItems;
 import eu.pb4.curiosities.other.CuriositiesSoundEvents;
 import eu.pb4.curiosities.other.ProxyAttachement;
@@ -60,11 +59,6 @@ public class PhasingBlock extends BaseEntityBlock implements FactoryBlock {
     public PhasingBlock(Properties properties) {
         super(properties.lightLevel(x -> x.getValue(LIGHT)));
         this.registerDefaultState(this.defaultBlockState().setValue(PHASE, Phase.INACTIVE).setValue(LIGHT, 0).setValue(POWERED, false));
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return null;
     }
 
     @Override

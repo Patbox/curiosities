@@ -11,7 +11,8 @@
     "OldMinecartBehaviorMixin",
     "PropertiesAccessor",
     "RailStateMixin",
-    "ServerPlayerMixin"
+    "ServerPlayerMixin",
+    "V1460Mixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -4,6 +4,7 @@ import eu.pb4.curiosities.item.CuriositiesItemTags;
 import eu.pb4.curiosities.item.CuriositiesItems;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
+import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.triggers.InventoryChangeTrigger;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
@@ -11,11 +12,13 @@ import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.TransmuteRecipeBuilder;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.Recipe;
 
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
@@ -34,8 +37,8 @@ class RecipesProvider extends FabricRecipeProvider {
     }
 
     @Override
-    protected RecipeProvider createRecipeProvider(HolderLookup.Provider provider, RecipeOutput recipeOutput) {
-        return new RecipeProvider(provider, recipeOutput) {
+    protected RecipeProvider createRecipeProvider(HolderLookup.Provider provider, BootstrapContext<Recipe<?>> bootstrapContext, BootstrapContext<Advancement> bootstrapContext1) {
+        return new RecipeProvider(bootstrapContext, bootstrapContext1) {
             @Override
             public void buildRecipes() {
                 List<Item> dyes = Items.DYE.asList();
@@ -48,7 +51,7 @@ class RecipesProvider extends FabricRecipeProvider {
                         .define('g', Items.GOLD_INGOT)
                         .define('p', Items.ENDER_PEARL)
                         .unlockedBy("pearl", InventoryChangeTrigger.TriggerInstance.hasItems(Items.ENDER_PEARL))
-                        .save(recipeOutput);
+                        .save(output);
 
                 this.shaped(RecipeCategory.COMBAT, CuriositiesItems.SLIME_BOOTS, 1)
                         .pattern("s s")
@@ -56,7 +59,7 @@ class RecipesProvider extends FabricRecipeProvider {
                         .define('s', Items.SLIME_BALL)
                         .define('l', Items.LEATHER_BOOTS)
                         .unlockedBy("slime", InventoryChangeTrigger.TriggerInstance.hasItems(Items.SLIME_BALL))
-                        .save(recipeOutput);
+                        .save(output);
 
                 this.shaped(RecipeCategory.COMBAT, CuriositiesItems.MINING_HELMET, 1)
                         .pattern(" g ")
@@ -67,7 +70,7 @@ class RecipesProvider extends FabricRecipeProvider {
                         .define('g', Items.GLASS)
                         .define('h', Items.COPPER_HELMET)
                         .unlockedBy("torch", InventoryChangeTrigger.TriggerInstance.hasItems(Items.TORCH))
-                        .save(recipeOutput);
+                        .save(output);
 
                 this.shaped(RecipeCategory.MISC, CuriositiesItems.ANGEL_BLOCK)
                         .pattern("fgf")
@@ -76,7 +79,7 @@ class RecipesProvider extends FabricRecipeProvider {
                         .define('g', Items.GOLD_INGOT)
                         .define('f', Items.FEATHER)
                         .unlockedBy("pearl", InventoryChangeTrigger.TriggerInstance.hasItems(Items.GOLD_INGOT))
-                        .save(recipeOutput);
+                        .save(output);
 
 
                 this.shaped(RecipeCategory.REDSTONE, CuriositiesItems.INVISIBLE_PRESSURE_PLATE)
@@ -85,7 +88,7 @@ class RecipesProvider extends FabricRecipeProvider {
                         .define('r', Items.REDSTONE)
                         .define('#', Items.TINTED_GLASS)
                         .unlockedBy("pearl", InventoryChangeTrigger.TriggerInstance.hasItems(Items.TINTED_GLASS))
-                        .save(recipeOutput);
+                        .save(output);
 
                 this.shaped(RecipeCategory.TOOLS, CuriositiesItems.CRAFTING_SLATE)
                         .pattern(" si")
@@ -95,19 +98,19 @@ class RecipesProvider extends FabricRecipeProvider {
                         .define('c', Items.CRAFTING_TABLE)
                         .define('i', Items.IRON_INGOT)
                         .unlockedBy("pearl", InventoryChangeTrigger.TriggerInstance.hasItems(Items.CRAFTING_TABLE))
-                        .save(recipeOutput);
+                        .save(output);
 
                 this.shapeless(RecipeCategory.TRANSPORTATION, CuriositiesItems.CROSS_RAIL)
                         .requires(Items.RAIL, 2)
                         .requires(Items.IRON_INGOT)
                         .unlockedBy("pearl", InventoryChangeTrigger.TriggerInstance.hasItems(Items.RAIL))
-                        .save(recipeOutput);
+                        .save(output);
 
                 this.shapeless(RecipeCategory.TRANSPORTATION, CuriositiesItems.JUKEBOX_MINECART)
                         .requires(Items.MINECART)
                         .requires(Items.JUKEBOX)
                         .unlockedBy("pearl", InventoryChangeTrigger.TriggerInstance.hasItems(Items.MINECART))
-                        .save(recipeOutput);
+                        .save(output);
 
 
                 {
@@ -119,7 +122,7 @@ class RecipesProvider extends FabricRecipeProvider {
                             .define('s', Items.SHULKER_SHELL)
                             .define('p', Items.ENDER_PEARL)
                             .unlockedBy("pearl", InventoryChangeTrigger.TriggerInstance.hasItems(Items.ENDER_PEARL))
-                            .save(recipeOutput);
+                            .save(output);
 
                     var elevators = this.tag(CuriositiesItemTags.ELEVATORS);
                     for (var dyeItem : dyes) {
