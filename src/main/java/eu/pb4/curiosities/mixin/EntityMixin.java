@@ -33,12 +33,6 @@ public abstract class EntityMixin {
     private boolean bypassFallDistanceCheck;
 
     @Shadow
-    protected abstract void checkFallDamage(double y, boolean onGround, BlockState state, BlockPos pos);
-
-    @Shadow
-    public abstract void playSound(SoundEvent sound, float volume, float pitch);
-
-    @Shadow
     public abstract double getX();
 
     @Shadow
@@ -55,6 +49,9 @@ public abstract class EntityMixin {
 
     @Shadow
     private Level level;
+
+    @Shadow
+    protected abstract void checkFallDamage(boolean onGround, BlockState onState, BlockPos pos);
 
     @WrapWithCondition(method = "move", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;restituteMovementAfterCollisions(Lnet/minecraft/world/level/block/state/BlockState;ZZLnet/minecraft/world/phys/Vec3;)V"))
     private boolean handleSlimeBoots(Entity instance, BlockState effectState, boolean xCollision, boolean zCollision, Vec3 movement, @Local BlockState block, @Local(ordinal = 1) Vec3 activeMovement, @Local BlockPos pos) {
@@ -77,7 +74,7 @@ public abstract class EntityMixin {
         livingEntity.setDeltaMovement(vec3.x, -vec3.y * 0.95f, vec3.z);
         var delta = Math.max(livingEntity.getDeltaMovement().y, 0);
         if (delta > 0.01) {
-            serverLevel.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.SLIME_BLOCK_FALL, this.getSoundSource(), 1, 1);
+            serverLevel.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.SLIME_BLOCK.fallSound().orElseThrow(), this.getSoundSource(), 1, 1);
             serverLevel.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.SLIME_BLOCK.defaultBlockState()), false, false,
                     this.getX(), this.getY(), this.getZ(), 6, 0.1f, 0.1f, 0.1f, 0.2f);
             if (livingEntity instanceof ServerPlayer player && delta > 0.01) {
@@ -91,7 +88,7 @@ public abstract class EntityMixin {
                             false
                     ));
                 }
-                this.checkFallDamage(activeMovement.y, true, block, pos);
+                this.checkFallDamage(true, block, pos);
             }
         } else {
             this.bypassFallDistanceCheck = false;

@@ -11,7 +11,7 @@ import net.fabricmc.fabric.api.networking.v1.context.PacketContext;
 
 public class PolymerMinecartItem extends MinecartItem implements PolymerItem {
     public PolymerMinecartItem(EntityType<? extends AbstractMinecart> type, Properties properties) {
-        super(type, properties);
+        super(properties.spawns(type));
     }
 
     @Override

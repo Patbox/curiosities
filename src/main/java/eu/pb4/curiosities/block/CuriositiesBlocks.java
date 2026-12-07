@@ -8,7 +8,7 @@ import net.minecraft.util.Util;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.PushReaction;
 
@@ -18,9 +18,9 @@ import java.util.function.Function;
 import static eu.pb4.curiosities.ModInit.id;
 
 public interface CuriositiesBlocks {
-    PhasingBlock PHASING_BLOCK = register("phasing_block", BlockBehaviour.Properties.of().strength(5).sound(SoundType.AMETHYST).noOcclusion().pushReaction(PushReaction.IMMOVEABLE), PhasingBlock::new);
+    PhasingBlock PHASING_BLOCK = register("phasing_block", BlockBehaviour.Properties.of().strength(5).sound(BlockSoundSets.AMETHYST_BLOCK).noOcclusion().pushReaction(PushReaction.IMMOVEABLE), PhasingBlock::new);
 
-    AngelBlock ANGEL_BLOCK = register("angel_block", BlockBehaviour.Properties.of().strength(0.5f).sound(SoundType.WOOL).noOcclusion(), AngelBlock::new);
+    AngelBlock ANGEL_BLOCK = register("angel_block", BlockBehaviour.Properties.of().strength(0.5f).sound(BlockSoundSets.WOOL).noOcclusion(), AngelBlock::new);
 
     InvisiblePressurePlateBlock INVISIBLE_PRESSURE_PLATE = register("invisible_pressure_plate", BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_PRESSURE_PLATE), InvisiblePressurePlateBlock::new);
     CrossRailBlock CROSS_RAIL = register("cross_rail", BlockBehaviour.Properties.ofFullCopy(Blocks.RAIL), CrossRailBlock::new);

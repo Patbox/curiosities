@@ -31,7 +31,7 @@ public abstract class LivingEntityMixin extends Entity {
 
     @Shadow public abstract ItemStack getItemBySlot(EquipmentSlot slot);
 
-    @Inject(method = "causeFallDamage", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;playSound(Lnet/minecraft/sounds/SoundEvent;FF)V", shift = At.Shift.BEFORE), cancellable = true)
+    @Inject(method = "causeFallDamage", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;playSound(Lnet/minecraft/sounds/SoundEvent;)V", shift = At.Shift.BEFORE), cancellable = true)
     private void handleSlimeBoots(double fallDistance, float damageMultiplier, DamageSource damageSource, CallbackInfoReturnable<Boolean> cir, @Local LocalIntRef damage) {
         var stack = this.getItemBySlot(EquipmentSlot.FEET);
         if (!stack.is(CuriositiesItems.SLIME_BOOTS)) {

@@ -11,15 +11,12 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.MenuProvider;
-import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.SlotAccess;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.SoundType;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.Optional;
 import java.util.function.BiFunction;
@@ -74,7 +71,7 @@ public class CraftingSlateItem extends SimplePolymerItem {
             }
         });
         serverPlayer.connection.send(new ClientboundSoundEntityPacket(
-                SoundEvents.UI_BUTTON_CLICK, SoundSource.PLAYERS, player,0.5f, 1, player.getRandom().nextLong()
+                SoundEvents.UI_BUTTON_CLICK, SoundSource.PLAYERS, player, 0.5f, 1, player.getRandom().nextLong()
         ));
         return InteractionResult.SUCCESS_SERVER;
     }
